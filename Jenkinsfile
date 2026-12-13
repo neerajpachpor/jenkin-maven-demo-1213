@@ -17,7 +17,9 @@ pipeline {
             }
         }
         stage('Package') {
-            steps { archiveArtifacts artifacts: 'target/*.jar', fingerprint: true }
+            steps { archiveArtifacts artifacts: 'target/*.jar', fingerprint: true 
+	    sh 'java -cp target/classes com.example.App Ada'}
+
         }
     }
 }
